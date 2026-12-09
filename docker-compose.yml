@@ -1,0 +1,50 @@
+# Sobe tudo com: docker compose up --build
+# As variáveis vêm do arquivo .env (opcional). Sem .env, valem os padrões após ":-".
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-biblioteca}
+      POSTGRES_USER: ${DB_USER:-biblioteca}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-biblioteca}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    # Sem "ports": o banco só é acessível pela rede interna do compose,
+    # evitando conflito com um PostgreSQL já instalado na máquina.
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    environment:
+      PORT: 8080
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-biblioteca}
+      DB_USER: ${DB_USER:-biblioteca}
+      DB_PASSWORD: ${DB_PASSWORD:-biblioteca}
+      JWT_SECRET: ${JWT_SECRET:-troque-este-segredo}
+      FUSO_HORARIO: ${FUSO_HORARIO:-America/Sao_Paulo}
+    depends_on:
+      db:
+        condition: service_healthy   # só sobe quando o Postgres responder
+    ports:
+      - "${API_PORT:-8080}:8080"
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy   # nginx precisa do backend para o proxy /api
+    ports:
+      - "${FRONTEND_PORT:-3000}:80"
+
+volumes:
+  pgdata:
