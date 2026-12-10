@@ -9,7 +9,7 @@ Teste técnico Full Stack com Docker. **Proposta 6: Biblioteca (empréstimos e d
 | Integrante | Usuário GitHub | Papel principal |
 |---|---|---|
 | `<Jonathan Felipe Kuss>` | [JFKDEVELOPER](https://github.com/JFKDEVELOPER) | Backend / API |
-| `<Nome 2>` | [@usuario2](https://github.com/usuario2) | Banco de dados e modelagem |
+| `<Kauan Silva >`| [@1KauanSilva](https://github.com/1KauanSilva) | Banco de dados e modelagem|
 | `<Nome 3>` | [@usuario3](https://github.com/usuario3) | Frontend |
 | `<Nome 4>` | [@usuario4](https://github.com/usuario4) | DevOps (Docker e compose) |
 | `<Nome 5>` | [@usuario5](https://github.com/usuario5) | Documentação e testes |
@@ -273,7 +273,7 @@ Decisões de modelagem:
 | Integrante | O que fez | PRs |
 |---|---|---|
 | `<Nome 1>` | Rotas de empréstimo, devolução e renovação; regras de negócio | #… |
-| `<Nome 2>` | Modelagem, migration inicial, seed, consultas de situação do leitor | #… |
+| `<Kauan Silva>` | Modelagem, migration inicial, seed, consultas de situação do leitor | #1|
 | `<Nome 3>` | Telas de acervo, livro, empréstimos, meus empréstimos | #… |
 | `<Nome 4>` | Dockerfiles, docker-compose, nginx, healthchecks, .env.example | #… |
 | `<Nome 5>` | Testes automatizados, README, diagramas, relatórios (atrasos/ranking) | #… |
