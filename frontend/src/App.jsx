@@ -70,6 +70,7 @@ export default function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
+      <footer className="rodape">Biblioteca · Teste Técnico Full Stack · 2026</footer>
     </>
   );
 }
