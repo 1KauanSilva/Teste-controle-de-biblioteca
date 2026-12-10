@@ -66,3 +66,13 @@ test('funções de data lidam com anos bissextos', () => {
   assert.equal(somarDias('2028-02-27', 2), '2028-02-29');
   assert.equal(diferencaDias('2028-02-28', '2028-03-01'), 2);
 });
+
+
+test('um único dia de atraso gera multa de R$ 1,00', () => {
+  assert.equal(calcularMulta('2026-12-08', '2026-12-09'), 100);
+});
+
+test('renovação no último dia do prazo ainda é permitida', () => {
+  const r = avaliarRenovacao({ data_prevista: '2026-12-08', data_devolucao: null, renovacoes: 1 }, '2026-12-08');
+  assert.deepEqual(r, { permitido: true, novaDataPrevista: '2026-12-15' });
+});
