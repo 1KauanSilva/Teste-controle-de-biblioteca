@@ -8,7 +8,7 @@ Teste técnico Full Stack com Docker. **Proposta 6: Biblioteca (empréstimos e d
 
 | Integrante | Usuário GitHub | Papel principal |
 |---|---|---|
-| `<Nome 1>` | [@usuario1](https://github.com/usuario1) | Backend / API |
+| `<Jonathan Felipe Kuss>` | [JFKDEVELOPER](https://github.com/JFKDEVELOPER) | Backend / API |
 | `<Nome 2>` | [@usuario2](https://github.com/usuario2) | Banco de dados e modelagem |
 | `<Nome 3>` | [@usuario3](https://github.com/usuario3) | Frontend |
 | `<Nome 4>` | [@usuario4](https://github.com/usuario4) | DevOps (Docker e compose) |
