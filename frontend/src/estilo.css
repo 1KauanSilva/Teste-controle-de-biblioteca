@@ -111,3 +111,5 @@ input:focus, select:focus { outline: 2px solid var(--primaria); outline-offset: 
   .linha-form { flex-direction: column; }
   .tabela { display: block; overflow-x: auto; }
 }
+
+.rodape { text-align: center; color: var(--sutil); font-size: 0.85rem; padding: 2rem 1rem; }
